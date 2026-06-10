@@ -7,6 +7,7 @@ import PackFormDialog from '../components/PackFormDialog'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { TextField, TextFieldInput } from '../components/ui/TextField'
+import BatchProgressBar from '../components/BatchProgressBar'
 
 const Packs: Component = () => {
   const {
@@ -16,6 +17,8 @@ const Packs: Component = () => {
     packSearchQuery,
     buildingAll,
     installingAll,
+    buildProgress,
+    installProgress,
     handleGetExtensionPacks,
     handleCreateExtensionPack,
     handleUpdateExtensionPack,
@@ -165,6 +168,30 @@ const Packs: Component = () => {
           </Button>
         </div>
       </div>
+
+      <Show when={buildProgress()}>
+        {(progress) => (
+          <BatchProgressBar
+            label="Building"
+            current={progress().current}
+            total={progress().total}
+            currentName={progress().currentPackDisplayName}
+            variant="build"
+          />
+        )}
+      </Show>
+
+      <Show when={installProgress()}>
+        {(progress) => (
+          <BatchProgressBar
+            label="Installing"
+            current={progress().current}
+            total={progress().total}
+            currentName={progress().currentPackDisplayName}
+            variant="install"
+          />
+        )}
+      </Show>
 
       <main class="flex-1 overflow-auto px-6 pt-4 pb-6">
         <div>

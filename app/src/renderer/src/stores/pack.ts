@@ -173,14 +173,32 @@ const handlePackSearchInput = (value: string) => {
 const [buildingAll, setBuildingAll] = createSignal(false)
 const [installingAll, setInstallingAll] = createSignal(false)
 
+export interface BatchProgress {
+  current: number
+  total: number
+  currentPackName: string
+  currentPackDisplayName: string
+}
+
+const [buildProgress, setBuildProgress] = createSignal<BatchProgress | null>(null)
+const [installProgress, setInstallProgress] = createSignal<BatchProgress | null>(null)
+
 const handleBuildAllPacks = async (): Promise<void> => {
   const packs = extensionPacks()
   if (packs.length === 0) return
   setBuildingAll(true)
+  setBuildProgress({ current: 0, total: packs.length, currentPackName: '', currentPackDisplayName: '' })
   let successCount = 0
   let failCount = 0
   try {
-    for (const pack of packs) {
+    for (let i = 0; i < packs.length; i++) {
+      const pack = packs[i]
+      setBuildProgress({
+        current: i + 1,
+        total: packs.length,
+        currentPackName: pack.name,
+        currentPackDisplayName: pack.displayName
+      })
       try {
         const result = await window.api.buildExtensionPack(pack.name)
         if (result.success) {
@@ -199,6 +217,7 @@ const handleBuildAllPacks = async (): Promise<void> => {
     }
   } finally {
     setBuildingAll(false)
+    setBuildProgress(null)
   }
 }
 
@@ -206,10 +225,18 @@ const handleInstallAllPacks = async (): Promise<void> => {
   const packs = extensionPacks()
   if (packs.length === 0) return
   setInstallingAll(true)
+  setInstallProgress({ current: 0, total: packs.length, currentPackName: '', currentPackDisplayName: '' })
   let successCount = 0
   let failCount = 0
   try {
-    for (const pack of packs) {
+    for (let i = 0; i < packs.length; i++) {
+      const pack = packs[i]
+      setInstallProgress({
+        current: i + 1,
+        total: packs.length,
+        currentPackName: pack.name,
+        currentPackDisplayName: pack.displayName
+      })
       try {
         const result = await window.api.installExtensionPack(pack.name)
         if (result.success) {
@@ -230,6 +257,7 @@ const handleInstallAllPacks = async (): Promise<void> => {
     }
   } finally {
     setInstallingAll(false)
+    setInstallProgress(null)
   }
 }
 
@@ -249,6 +277,8 @@ export const usePackStore = () => ({
   // Batch state
   buildingAll,
   installingAll,
+  buildProgress,
+  installProgress,
 
   // Handlers
   handleGetExtensionPacks,
