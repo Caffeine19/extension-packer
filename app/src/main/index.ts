@@ -51,7 +51,7 @@ function createWindow(): BrowserWindow {
   const vibrancyOptions: Electron.BrowserWindowConstructorOptions = {
     vibrancy: 'under-window',
     backgroundColor: '#00000000', // transparent hexadecimal or anything with transparency,
-    visualEffectState: 'followWindow'
+    visualEffectState: 'active'
   }
 
   const customTitleBarOptions: Electron.BrowserWindowConstructorOptions = {
