@@ -181,6 +181,24 @@
   animation: batch-progress-enter 0.28s cubic-bezier(0.21, 1.02, 0.73, 1) both;
 }
 
+/* Route page enter/leave: vertical slide + fade */
+.page-slide-fade-enter-active,
+.page-slide-fade-exit-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.page-slide-fade-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-slide-fade-exit-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
 @layer base {
   * {
     @apply border-border;

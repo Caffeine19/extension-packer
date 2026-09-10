@@ -1,6 +1,7 @@
 import type { Component } from 'solid-js'
-import { Router, Route, type RouteSectionProps, useNavigate } from '@solidjs/router'
-import { onMount, onCleanup } from 'solid-js'
+import { Router, Route, type RouteSectionProps, useLocation, useNavigate } from '@solidjs/router'
+import { Show, onMount, onCleanup } from 'solid-js'
+import { Transition } from 'solid-transition-group'
 import Sidebar from './components/Sidebar'
 import Extensions from './pages/Extensions'
 import Packs from './pages/Packs'
@@ -16,6 +17,7 @@ const Layout: Component<RouteSectionProps> = (props) => {
 
   const { extensionPacks, handleGetExtensionPacks } = usePackStore()
   const navigate = useNavigate()
+  const location = useLocation()
 
   // Initialize data on app mount
   onMount(() => {
@@ -46,8 +48,12 @@ const Layout: Component<RouteSectionProps> = (props) => {
       />
 
       <div class="flex flex-1 overflow-hidden py-2 pr-2">
-        <div class="bg-background flex flex-1 flex-col overflow-hidden rounded-lg border border-zinc-600/50">
-          {props.children}
+        <div class="bg-background relative flex flex-1 flex-col overflow-hidden rounded-lg border border-zinc-600/50">
+          <Transition name="page-slide-fade" mode="outin">
+            <Show when={location.pathname} keyed>
+              <div class="absolute inset-0 flex flex-col overflow-hidden">{props.children}</div>
+            </Show>
+          </Transition>
         </div>
       </div>
       {/* Main Content - inset panel */}
