@@ -1,5 +1,7 @@
 import type { Component } from 'solid-js'
-import { Show } from 'solid-js'
+import { Show, createEffect, createSignal, onCleanup, onMount } from 'solid-js'
+import type NumberFlow from 'number-flow'
+import 'number-flow'
 
 interface BatchProgressBarProps {
   label: string
@@ -9,46 +11,121 @@ interface BatchProgressBarProps {
   variant: 'build' | 'install'
 }
 
+const RADIUS = 8
+const STROKE = 2
+
 const BatchProgressBar: Component<BatchProgressBarProps> = (props) => {
-  const percentage = () => Math.round((props.current / props.total) * 100)
+  let el!: HTMLDivElement
+  let flowEl: NumberFlow | undefined
+  const [size, setSize] = createSignal({ w: 0, h: 0 })
 
-  const iconClass = () =>
-    props.variant === 'build' ? 'ph ph-hammer' : 'ph ph-download-simple'
+  const updateSize = () => {
+    if (!el) return
+    setSize({ w: el.offsetWidth, h: el.offsetHeight })
+  }
 
-  const barColor = () =>
-    props.variant === 'build'
-      ? 'bg-blue-500'
-      : 'bg-emerald-500'
+  onMount(() => {
+    updateSize()
+    const ro = new ResizeObserver(updateSize)
+    ro.observe(el)
+    onCleanup(() => ro.disconnect())
+  })
 
-  const barBgColor = () =>
-    props.variant === 'build'
-      ? 'bg-blue-500/15'
-      : 'bg-emerald-500/15'
+  createEffect(() => {
+    flowEl?.update(props.current)
+  })
+
+  const percentage = () => {
+    if (props.total <= 0) return 0
+    return Math.min(100, Math.round((props.current / props.total) * 100))
+  }
+
+  // Rounded-rect path starting at top-center, going clockwise
+  const path = () => {
+    const { w, h } = size()
+    if (w <= 0 || h <= 0) return ''
+    const inset = STROKE / 2
+    const iw = w - STROKE
+    const ih = h - STROKE
+    const r = Math.min(RADIUS, iw / 2, ih / 2)
+    const x0 = inset
+    const y0 = inset
+    return [
+      `M ${x0 + iw / 2} ${y0}`,
+      `H ${x0 + iw - r}`,
+      `A ${r} ${r} 0 0 1 ${x0 + iw} ${y0 + r}`,
+      `V ${y0 + ih - r}`,
+      `A ${r} ${r} 0 0 1 ${x0 + iw - r} ${y0 + ih}`,
+      `H ${x0 + r}`,
+      `A ${r} ${r} 0 0 1 ${x0} ${y0 + ih - r}`,
+      `V ${y0 + r}`,
+      `A ${r} ${r} 0 0 1 ${x0 + r} ${y0}`,
+      `H ${x0 + iw / 2}`
+    ].join(' ')
+  }
+
+  const iconClass = () => (props.variant === 'build' ? 'ph ph-hammer' : 'ph ph-download-simple')
+
+  const accentText = () => (props.variant === 'build' ? 'text-blue-400' : 'text-emerald-400')
+
+  const panelBg = () => (props.variant === 'build' ? 'bg-blue-500/10' : 'bg-emerald-500/10')
+
+  const trackStroke = () =>
+    props.variant === 'build' ? 'rgb(30 58 138 / 0.55)' : 'rgb(6 78 59 / 0.55)'
+
+  const progressStroke = () => (props.variant === 'build' ? '#60a5fa' : '#34d399')
 
   return (
-    <div class="mx-6 shrink-0">
-      <div class={`rounded-lg ${barBgColor()} px-4 py-3`}>
-        <div class="mb-2 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <i class={`${iconClass()} text-sm`} />
-            <span class="text-sm font-medium">
-              {props.label} {props.current}/{props.total}
-            </span>
-            <Show when={props.currentName}>
-              <span class="text-muted-foreground text-sm">
-                — {props.currentName}
-              </span>
-            </Show>
-          </div>
-          <span class="text-muted-foreground text-sm font-medium tabular-nums">
-            {percentage()}%
-          </span>
-        </div>
-        <div class="bg-muted h-1.5 w-full overflow-hidden rounded-full">
-          <div
-            class={`h-full rounded-full ${barColor()} transition-all duration-300 ease-out`}
-            style={{ width: `${percentage()}%` }}
+    <div
+      ref={el}
+      class={`animate-batch-progress-enter pointer-events-auto relative w-[26rem] max-w-[calc(100vw-2rem)] rounded-lg px-4 py-3 shadow-lg ring-1 ring-black/10 backdrop-blur-sm ${panelBg()}`}
+    >
+      <svg class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <Show when={path()}>
+          <path
+            d={path()}
+            fill="none"
+            stroke={trackStroke()}
+            stroke-width={STROKE}
+            pathLength={100}
           />
+          <path
+            d={path()}
+            fill="none"
+            stroke={progressStroke()}
+            stroke-width={STROKE}
+            stroke-linecap="round"
+            pathLength={100}
+            style={{
+              // CSS property (not SVG attr) so the browser can transition it.
+              // Keep dash length fixed at pathLength; animate the offset instead.
+              'stroke-dasharray': '100',
+              'stroke-dashoffset': `${100 - percentage()}`,
+              transition: 'stroke-dashoffset 300ms ease-out',
+              'will-change': 'stroke-dashoffset'
+            }}
+          />
+        </Show>
+      </svg>
+
+      <div class="relative flex items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-2">
+          <i class={`${iconClass()} ${accentText()} shrink-0 text-sm`} />
+          <span class="text-sm font-medium whitespace-nowrap">{props.label}</span>
+          <Show when={props.currentName}>
+            <span class="text-muted-foreground truncate text-sm">— {props.currentName}</span>
+          </Show>
+        </div>
+        <div class="text-foreground flex shrink-0 items-baseline gap-0.5 text-sm font-medium tabular-nums">
+          <number-flow
+            ref={(el: NumberFlow) => {
+              flowEl = el
+              el.update(props.current)
+            }}
+            data-will-change
+            style={{ 'line-height': '0.85', 'font-variant-numeric': 'tabular-nums' }}
+          />
+          <span class="text-muted-foreground">/{props.total}</span>
         </div>
       </div>
     </div>

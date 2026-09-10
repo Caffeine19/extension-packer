@@ -169,28 +169,32 @@ const Packs: Component = () => {
         </div>
       </div>
 
-      <Show when={buildProgress()}>
-        {(progress) => (
-          <BatchProgressBar
-            label="Building"
-            current={progress().current}
-            total={progress().total}
-            currentName={progress().currentPackDisplayName}
-            variant="build"
-          />
-        )}
-      </Show>
+      <Show when={buildProgress() || installProgress()}>
+        <div class="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center gap-2">
+          <Show when={buildProgress()}>
+            {(progress) => (
+              <BatchProgressBar
+                label="Building"
+                current={progress().current}
+                total={progress().total}
+                currentName={progress().currentPackDisplayName}
+                variant="build"
+              />
+            )}
+          </Show>
 
-      <Show when={installProgress()}>
-        {(progress) => (
-          <BatchProgressBar
-            label="Installing"
-            current={progress().current}
-            total={progress().total}
-            currentName={progress().currentPackDisplayName}
-            variant="install"
-          />
-        )}
+          <Show when={installProgress()}>
+            {(progress) => (
+              <BatchProgressBar
+                label="Installing"
+                current={progress().current}
+                total={progress().total}
+                currentName={progress().currentPackDisplayName}
+                variant="install"
+              />
+            )}
+          </Show>
+        </div>
       </Show>
 
       <main class="flex-1 overflow-auto px-6 pt-4 pb-6">
