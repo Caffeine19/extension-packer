@@ -19,21 +19,6 @@ const Settings: Component = () => {
 
         <div class="mt-6 space-y-6">
           <div class="flex flex-col gap-2">
-            <p class="text-foreground text-sm">Use VS Code Insiders</p>
-
-            <Checkbox
-              class="items-center"
-              checked={settings().useInsiders}
-              onChange={(checked: boolean) => handleUpdateSettings({ useInsiders: checked })}
-            >
-              <CheckboxLabel class="text-muted-foreground">
-                When enabled, extensions will be read from and installed to VS Code Insiders instead
-                of the stable version.
-              </CheckboxLabel>
-            </Checkbox>
-          </div>
-
-          <div class="flex flex-col gap-2">
             <p class="text-foreground text-sm">Appearance</p>
 
             <RadioGroup
@@ -55,6 +40,21 @@ const Settings: Component = () => {
             <p class="text-muted-foreground text-xs">
               System follows the appearance of your operating system.
             </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p class="text-foreground text-sm">Use Insiders Version</p>
+
+            <Checkbox
+              class="items-center"
+              checked={settings().useInsiders}
+              onChange={(checked: boolean) => handleUpdateSettings({ useInsiders: checked })}
+            >
+              <CheckboxLabel class="text-muted-foreground">
+                When enabled, extensions will be read from and installed to VS Code Insiders instead
+                of the stable version.
+              </CheckboxLabel>
+            </Checkbox>
           </div>
         </div>
       </main>
