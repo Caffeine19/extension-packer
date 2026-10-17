@@ -170,17 +170,20 @@ const PackCard: Component<PackCardProps> = (props) => {
               when={props.pack.icon}
               fallback={
                 <div class="bg-muted text-muted-foreground group-hover:text-primary flex h-full w-full items-center justify-center transition-colors">
-                  <i class="codicon codicon-file-media text-2xl" />
+                  <i class="codicon codicon-device-camera text-2xl" />
                 </div>
               }
             >
-              <img
-                src={props.pack.icon}
-                alt={props.pack.displayName}
-                class="h-full w-full rounded-full object-cover"
-              />
-              <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
-                <i class="codicon codicon-file-media text-xl text-white" />
+              <div class="p-1">
+                <img
+                  src={props.pack.icon}
+                  alt={props.pack.displayName}
+                  class="h-full w-full rounded-full object-cover"
+                />
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/70 opacity-0 transition-opacity group-hover:opacity-100">
+                <i class="codicon codicon-device-camera text-xl text-white" />
               </div>
               <button
                 onClick={handleRemoveIcon}

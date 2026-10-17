@@ -88,8 +88,10 @@ const ExtensionCard: Component<ExtensionCardProps> = (props) => {
   }
 
   return (
-    <Card class={cn('p-4 transition-colors', props.extension.isIgnored && 'opacity-60')}>
-      <div class="flex items-start gap-3">
+    <Card
+      class={cn('flex flex-col p-4 transition-colors', props.extension.isIgnored && 'opacity-60')}
+    >
+      <div class="flex flex-1 items-start gap-3">
         {/* Extension Icon */}
         <div class="flex-shrink-0">
           {props.extension.icon ? (
@@ -180,7 +182,7 @@ const ExtensionCard: Component<ExtensionCardProps> = (props) => {
                   </Button>
                 )}
               />
-              <DropdownMenuContent class="w-64">
+              <DropdownMenuContent class="max-h-96 w-64 overflow-y-auto">
                 <DropdownMenuLabel>Select Extension Pack</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <For each={props.availablePacks}>
