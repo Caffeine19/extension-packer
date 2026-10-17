@@ -4,7 +4,7 @@ import { searchMultipleFields, createDebouncedSetter } from '../lib/searchUtils'
 import { Button } from './ui/Button'
 import { Card } from './ui/Card'
 import { Separator } from './ui/Separator'
-import { TextField, TextFieldInput } from './ui/TextField'
+import SearchField from './SearchField'
 import {
   AlertDialog,
   AlertDialogContent,
@@ -76,31 +76,12 @@ const IgnoredExtensionsView: Component<IgnoredExtensionsViewProps> = (props) => 
         {/* Search Bar */}
         <Show when={props.ignoredExtensions.length > 0}>
           <div class="flex items-center gap-3 pb-2">
-            <TextField class="flex-1">
-              <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <i class="codicon codicon-search text-muted-foreground text-xl" />
-                </div>
-                <TextFieldInput
-                  type="text"
-                  placeholder="Search ignored extensions by ID..."
-                  value={searchQuery()}
-                  onInput={(e) => handleSearchInput(e.currentTarget.value)}
-                  class="pr-10 pl-10"
-                />
-                <Show when={searchQuery()}>
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                    <button
-                      onClick={clearSearch}
-                      class="text-muted-foreground hover:text-foreground focus:outline-none"
-                      title="Clear search"
-                    >
-                      <i class="codicon codicon-close text-xl" />
-                    </button>
-                  </div>
-                </Show>
-              </div>
-            </TextField>
+            <SearchField
+              placeholder="Search ignored extensions by ID..."
+              value={searchQuery()}
+              onInput={handleSearchInput}
+              onClear={clearSearch}
+            />
             <Button variant="secondary" size="sm" onClick={handleClearAll}>
               <i class="codicon codicon-trash" style={{ 'font-size': '16px' }} />
               Clear All

@@ -40,6 +40,7 @@ import type {
   ToggleIgnoredExtension
 } from '@shared/extension'
 import type { GetSettings, UpdateSettings, ThemeMode } from '@shared/settings'
+import { keybindingById, MenuEvent, type KeybindingAction } from '@shared/keybindings'
 import { defineIPC, IPCChannel } from './utils/defineIPC'
 
 // Register custom protocol for pack icons
@@ -122,6 +123,24 @@ function createWindow(): BrowserWindow {
 function buildMenu(mainWindow: BrowserWindow): void {
   const isMac = process.platform === 'darwin'
 
+  const runAction = (action: KeybindingAction): void => {
+    if (action.type === 'navigate') {
+      mainWindow.webContents.send(MenuEvent.navigate, action.path)
+    } else {
+      mainWindow.webContents.send(MenuEvent.focusSearch)
+    }
+  }
+
+  const keybindingMenuItem = (id: string): Electron.MenuItemConstructorOptions => {
+    const keybinding = keybindingById(id)
+    return {
+      id: keybinding.id,
+      label: keybinding.label,
+      accelerator: keybinding.accelerator,
+      click: () => runAction(keybinding.action)
+    }
+  }
+
   const template: Electron.MenuItemConstructorOptions[] = [
     ...(isMac
       ? [
@@ -130,11 +149,7 @@ function buildMenu(mainWindow: BrowserWindow): void {
             submenu: [
               { role: 'about' as const },
               { type: 'separator' as const },
-              {
-                label: 'Settings…',
-                accelerator: 'CmdOrCtrl+,',
-                click: () => mainWindow.webContents.send('navigate', '/settings')
-              },
+              keybindingMenuItem('open-settings'),
               { type: 'separator' as const },
               { role: 'services' as const },
               { type: 'separator' as const },
@@ -157,16 +172,9 @@ function buildMenu(mainWindow: BrowserWindow): void {
         { role: 'copy' },
         { role: 'paste' },
         { role: 'selectAll' },
-        ...(!isMac
-          ? [
-              { type: 'separator' as const },
-              {
-                label: 'Settings…',
-                accelerator: 'CmdOrCtrl+,',
-                click: () => mainWindow.webContents.send('navigate', '/settings')
-              }
-            ]
-          : [])
+        { type: 'separator' },
+        { ...keybindingMenuItem('focus-search'), enabled: false },
+        ...(!isMac ? [{ type: 'separator' as const }, keybindingMenuItem('open-settings')] : [])
       ]
     },
     {
@@ -177,6 +185,15 @@ function buildMenu(mainWindow: BrowserWindow): void {
         { role: 'toggleDevTools' },
         { type: 'separator' },
         { role: 'togglefullscreen' }
+      ]
+    },
+    {
+      label: 'Go',
+      submenu: [
+        keybindingMenuItem('navigate-extensions'),
+        keybindingMenuItem('navigate-packs'),
+        keybindingMenuItem('navigate-ignored'),
+        keybindingMenuItem('navigate-settings')
       ]
     },
     {
@@ -467,6 +484,12 @@ app.whenReady().then(async () => {
   // Native chrome (title bar symbols, vibrancy tint) follows the configured theme
   syncNativeTheme((await getSettings()).theme)
   nativeTheme.on('updated', applyTitleBarOverlayToAll)
+
+  // Toggle Find menu item based on renderer-reported search box availability
+  ipcMain.on(MenuEvent.searchAvailable, (_, available: boolean) => {
+    const findItem = Menu.getApplicationMenu()?.getMenuItemById(keybindingById('focus-search').id)
+    if (findItem) findItem.enabled = available
+  })
 
   const mainWindow = createWindow()
   buildMenu(mainWindow)

@@ -225,7 +225,7 @@ const PackCard: Component<PackCardProps> = (props) => {
                   disabled={installing()}
                 >
                   <Show when={!installing()} fallback={<Spinner />}>
-                    <i class="codicon codicon-cloud-download" />
+                    <i class="codicon codicon-download" />
                   </Show>
                 </Button>
               )}
@@ -298,7 +298,7 @@ const PackCard: Component<PackCardProps> = (props) => {
           >
             <Show
               when={building()}
-              fallback={<i class="codicon codicon-build" style={{ 'font-size': '16px' }} />}
+              fallback={<i class="codicon codicon-play" style={{ 'font-size': '16px' }} />}
             >
               <Spinner />
             </Show>

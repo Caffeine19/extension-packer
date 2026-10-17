@@ -5,7 +5,7 @@ import { useExtensionStore } from '../stores/extension'
 import PackCard, { type ExtensionInfo } from '../components/PackCard'
 import PackFormDialog from '../components/PackFormDialog'
 import { Button } from '../components/ui/Button'
-import { TextField, TextFieldInput } from '../components/ui/TextField'
+import SearchField from '../components/SearchField'
 import BatchProgressBar from '../components/BatchProgressBar'
 
 const Packs: Component = () => {
@@ -86,31 +86,12 @@ const Packs: Component = () => {
         </div>
 
         <div class="flex items-center gap-3">
-          <TextField class="flex-1">
-            <div class="relative">
-              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                <i class="codicon codicon-search text-muted-foreground text-xl" />
-              </div>
-              <TextFieldInput
-                type="text"
-                placeholder="Search packs by name, description, or contained extensions..."
-                value={packSearchQuery()}
-                onInput={(e) => handlePackSearchInput(e.currentTarget.value)}
-                class="pr-10 pl-10"
-              />
-              <Show when={packSearchQuery()}>
-                <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                  <button
-                    onClick={clearPackSearch}
-                    class="text-muted-foreground hover:text-foreground focus:outline-none"
-                    title="Clear search"
-                  >
-                    <i class="codicon codicon-close text-xl" />
-                  </button>
-                </div>
-              </Show>
-            </div>
-          </TextField>
+          <SearchField
+            placeholder="Search packs by name, description, or contained extensions..."
+            value={packSearchQuery()}
+            onInput={handlePackSearchInput}
+            onClear={clearPackSearch}
+          />
           <Button
             onClick={handleGetExtensionPacks}
             disabled={packLoading()}
@@ -136,7 +117,7 @@ const Packs: Component = () => {
             variant="secondary"
             class="whitespace-nowrap"
           >
-            <i class="codicon codicon-build" />
+            <i class="codicon codicon-play" />
             {buildingAll() ? 'Building...' : 'Build All'}
           </Button>
           <Button
@@ -146,7 +127,7 @@ const Packs: Component = () => {
             variant="secondary"
             class="whitespace-nowrap"
           >
-            <i class="codicon codicon-cloud-download" />
+            <i class="codicon codicon-download" />
             {installingAll() ? 'Installing...' : 'Install All'}
           </Button>
         </div>

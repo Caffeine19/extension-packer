@@ -4,8 +4,8 @@ import ExtensionCard, { type ExtensionData, type ExtensionPack } from './Extensi
 import { searchMultipleFields, createDebouncedSetter } from '../lib/searchUtils'
 import { Button } from './ui/Button'
 import { Checkbox, CheckboxLabel } from './ui/Checkbox'
-import { TextField, TextFieldInput } from './ui/TextField'
 import { Tabs, TabsList, TabsTrigger, TabsIndicator } from './ui/Tabs'
+import SearchField from './SearchField'
 
 type ExtensionTab = 'all' | 'unpacked'
 
@@ -123,33 +123,12 @@ const ExtensionList: Component<ExtensionListProps> = (props) => {
 
         {/* Search Bar Row */}
         <div class="flex items-center gap-3 pb-2">
-          <TextField class="flex-1">
-            <div class="relative">
-              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                <i class="codicon codicon-search text-muted-foreground text-xl" />
-              </div>
-
-              <TextFieldInput
-                type="text"
-                placeholder="Search extensions by name, ID, or publisher..."
-                value={searchQuery()}
-                onInput={(e) => handleSearchInput(e.currentTarget.value)}
-                class="pr-10 pl-10"
-              />
-
-              <Show when={searchQuery()}>
-                <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                  <button
-                    onClick={clearSearch}
-                    class="text-muted-foreground hover:text-foreground focus:outline-none"
-                    title="Clear search"
-                  >
-                    <i class="codicon codicon-close text-xl" />
-                  </button>
-                </div>
-              </Show>
-            </div>
-          </TextField>
+          <SearchField
+            placeholder="Search extensions by name, ID, or publisher..."
+            value={searchQuery()}
+            onInput={handleSearchInput}
+            onClear={clearSearch}
+          />
 
           <Show when={props.onLoad}>
             <Button

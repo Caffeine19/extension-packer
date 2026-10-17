@@ -1,12 +1,15 @@
 import type { Component } from 'solid-js'
-import { onMount } from 'solid-js'
+import { For, onMount } from 'solid-js'
 import { useSettingsStore } from '../stores/settings'
 import type { ThemeMode } from '@shared/settings'
+import { keybindings, formatAccelerator } from '@shared/keybindings'
+import { Card } from '../components/ui/Card'
 import { Checkbox, CheckboxLabel } from '../components/ui/Checkbox'
 import { RadioGroup, RadioGroupItem, RadioGroupItemLabel } from '../components/ui/RadioGroup'
 
 const Settings: Component = () => {
   const { settings, handleGetSettings, handleUpdateSettings } = useSettingsStore()
+  const isMac = navigator.userAgent.includes('Mac')
 
   onMount(() => {
     handleGetSettings()
@@ -55,6 +58,23 @@ const Settings: Component = () => {
                 of the stable version.
               </CheckboxLabel>
             </Checkbox>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p class="text-foreground text-sm">Keybindings</p>
+
+            <Card class="divide-y">
+              <For each={keybindings}>
+                {(keybinding) => (
+                  <div class="flex items-center justify-between px-4 py-3">
+                    <p class="text-muted-foreground text-sm">{keybinding.description}</p>
+                    <div class="bg-muted rounded-md px-2 py-0.5 text-sm">
+                      {formatAccelerator(keybinding.accelerator, isMac)}
+                    </div>
+                  </div>
+                )}
+              </For>
+            </Card>
           </div>
         </div>
       </main>

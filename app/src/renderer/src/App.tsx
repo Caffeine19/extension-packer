@@ -9,6 +9,8 @@ import Settings from './pages/Settings'
 import { useExtensionStore } from './stores/extension'
 import { usePackStore } from './stores/pack'
 import { Toaster } from './components/ui/Sonner'
+import { focusSearchInput } from './lib/searchFocus'
+import { MenuEvent } from '@shared/keybindings'
 
 const Layout: Component<RouteSectionProps> = (props) => {
   const { extensions, ignoredExtensions, handleGetExtensions, handleGetIgnoredExtensions } =
@@ -24,11 +26,18 @@ const Layout: Component<RouteSectionProps> = (props) => {
     handleGetIgnoredExtensions()
   })
 
-  // Listen for menu-triggered navigation (e.g. Cmd+,)
+  // Listen for menu-triggered navigation (e.g. Cmd+1~4, Cmd+,)
   onMount(() => {
     const handler = (_event: unknown, path: string) => navigate(path)
-    window.electron.ipcRenderer.on('navigate', handler)
-    onCleanup(() => window.electron.ipcRenderer.removeListener('navigate', handler))
+    window.electron.ipcRenderer.on(MenuEvent.navigate, handler)
+    onCleanup(() => window.electron.ipcRenderer.removeListener(MenuEvent.navigate, handler))
+  })
+
+  // Listen for menu-triggered search focus (Cmd+F)
+  onMount(() => {
+    const handler = () => focusSearchInput()
+    window.electron.ipcRenderer.on(MenuEvent.focusSearch, handler)
+    onCleanup(() => window.electron.ipcRenderer.removeListener(MenuEvent.focusSearch, handler))
   })
 
   // Memos for counts
