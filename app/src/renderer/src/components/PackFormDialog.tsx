@@ -179,7 +179,7 @@ const PackFormDialog: Component<PackFormDialogProps> = (props) => {
 
           <DialogFooter class="mt-6">
             <Button type="button" variant="outline" onClick={() => props.onClose()}>
-              <i class="ph ph-x" style={{ 'font-size': '16px' }} />
+              <i class="codicon codicon-close" style={{ 'font-size': '16px' }} />
               Cancel
             </Button>
             <Button type="submit" disabled={!isValid() || submitting()}>
@@ -187,12 +187,12 @@ const PackFormDialog: Component<PackFormDialogProps> = (props) => {
                 when={submitting()}
                 fallback={
                   <i
-                    class={isEditMode() ? 'ph ph-floppy-disk' : 'ph ph-plus'}
+                    class={isEditMode() ? 'codicon codicon-save' : 'codicon codicon-add'}
                     style={{ 'font-size': '16px' }}
                   />
                 }
               >
-                <i class="ph ph-spinner animate-spin" style={{ 'font-size': '16px' }} />
+                <i class="codicon codicon-loading animate-spin" style={{ 'font-size': '16px' }} />
               </Show>
               {submitting()
                 ? isEditMode()

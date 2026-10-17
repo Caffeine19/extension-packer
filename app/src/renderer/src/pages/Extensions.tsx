@@ -43,7 +43,7 @@ const Extensions: Component = () => {
               <div class="bg-destructive/10 border-destructive/50 mb-4 rounded-lg border p-4">
                 <div class="flex items-center">
                   <div class="text-destructive mr-3">
-                    <i class="ph-bold ph-x-circle text-xl" />
+                    <i class="codicon codicon-error text-xl" />
                   </div>
                   <div>
                     <h3 class="text-destructive font-medium">Error loading extensions</h3>

@@ -106,7 +106,7 @@ const Packs: Component = () => {
           <TextField class="flex-1">
             <div class="relative">
               <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                <i class="ph ph-magnifying-glass text-muted-foreground text-xl" />
+                <i class="codicon codicon-search text-muted-foreground text-xl" />
               </div>
               <TextFieldInput
                 type="text"
@@ -122,7 +122,7 @@ const Packs: Component = () => {
                     class="text-muted-foreground hover:text-foreground focus:outline-none"
                     title="Clear search"
                   >
-                    <i class="ph ph-x text-xl" />
+                    <i class="codicon codicon-close text-xl" />
                   </button>
                 </div>
               </Show>
@@ -134,7 +134,7 @@ const Packs: Component = () => {
             size="sm"
             class="whitespace-nowrap"
           >
-            <i class="ph ph-arrows-clockwise" />
+            <i class="codicon codicon-refresh" />
             {packLoading() ? 'Loading...' : 'Reload'}
           </Button>
           <Button
@@ -143,7 +143,7 @@ const Packs: Component = () => {
             variant="secondary"
             class="whitespace-nowrap"
           >
-            <i class="ph ph-plus" />
+            <i class="codicon codicon-add" />
             Create
           </Button>
           <Button
@@ -153,7 +153,7 @@ const Packs: Component = () => {
             variant="secondary"
             class="whitespace-nowrap"
           >
-            <i class="ph ph-hammer" />
+            <i class="codicon codicon-build" />
             {buildingAll() ? 'Building...' : 'Build All'}
           </Button>
           <Button
@@ -163,7 +163,7 @@ const Packs: Component = () => {
             variant="secondary"
             class="whitespace-nowrap"
           >
-            <i class="ph ph-download-simple" />
+            <i class="codicon codicon-cloud-download" />
             {installingAll() ? 'Installing...' : 'Install All'}
           </Button>
         </div>
@@ -204,7 +204,7 @@ const Packs: Component = () => {
             fallback={
               <div class="py-12 text-center">
                 <div class="text-muted-foreground mb-4">
-                  <i class="ph ph-package mx-auto block text-5xl" />
+                  <i class="codicon codicon-package mx-auto block text-5xl" />
                 </div>
                 <Show
                   when={packSearchQuery()}
@@ -223,7 +223,7 @@ const Packs: Component = () => {
                       Try adjusting your search terms or clearing the search.
                     </p>
                     <Button onClick={clearPackSearch} size="sm">
-                      <i class="ph ph-x" style={{ 'font-size': '16px' }} />
+                      <i class="codicon codicon-close" style={{ 'font-size': '16px' }} />
                       Clear Search
                     </Button>
                   </div>

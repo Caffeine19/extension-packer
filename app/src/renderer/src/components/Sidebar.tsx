@@ -18,21 +18,21 @@ const Sidebar: Component<SidebarProps> = (props) => {
       id: 'extensions' as const,
       path: '/extensions',
       label: 'Extensions',
-      icon: 'ph ph-puzzle-piece',
+      icon: 'codicon codicon-extensions',
       count: props.extensionsCount
     },
     {
       id: 'packs' as const,
       path: '/packs',
       label: 'Packs',
-      icon: 'ph ph-package',
+      icon: 'codicon codicon-package',
       count: props.packsCount
     },
     {
       id: 'ignored' as const,
       path: '/ignored',
       label: 'Ignored',
-      icon: 'ph ph-prohibit',
+      icon: 'codicon codicon-circle-slash',
       count: props.ignoredExtensionsCount
     }
   ])
@@ -103,7 +103,7 @@ const Sidebar: Component<SidebarProps> = (props) => {
               : 'text-sidebar-foreground hover:bg-sidebar-primary/40 hover:text-sidebar-accent-foreground'
           )}
         >
-          <i class="ph ph-gear mr-3 text-lg" />
+          <i class="codicon codicon-settings-gear mr-3 text-lg" />
           <span class="text-sm font-medium">Settings</span>
         </A>
       </nav>

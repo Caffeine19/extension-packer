@@ -175,7 +175,7 @@ const ExtensionCard: Component<ExtensionCardProps> = (props) => {
               <DropdownMenuTrigger
                 as={(p: Record<string, unknown>) => (
                   <Button {...p} size="sm" class="w-full">
-                    <i class="ph ph-package" style={{ 'font-size': '16px' }} />
+                    <i class="codicon codicon-package" style={{ 'font-size': '16px' }} />
                     Moveto Pack
                   </Button>
                 )}
@@ -215,7 +215,7 @@ const ExtensionCard: Component<ExtensionCardProps> = (props) => {
                         </div>
                       </div>
                       <Show when={isExtensionInPack(pack)}>
-                        <i class="ph-bold ph-check text-primary" />
+                        <i class="codicon codicon-check text-primary" />
                       </Show>
                     </DropdownMenuItem>
                   )}
@@ -234,9 +234,9 @@ const ExtensionCard: Component<ExtensionCardProps> = (props) => {
                   onClick={handleToggleIgnore}
                 >
                   {props.extension.isIgnored ? (
-                    <i class="ph ph-eye" style={{ 'font-size': '16px' }} />
+                    <i class="codicon codicon-eye" style={{ 'font-size': '16px' }} />
                   ) : (
-                    <i class="ph ph-eye-slash" style={{ 'font-size': '16px' }} />
+                    <i class="codicon codicon-eye-closed" style={{ 'font-size': '16px' }} />
                   )}
                   {props.extension.isIgnored ? 'Unignore' : 'Ignore'}
                 </Button>

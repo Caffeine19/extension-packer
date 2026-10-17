@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@vscode/codicons/dist/codicon.css' layer(components);
 
 @layer base {
   :root {
@@ -189,9 +190,12 @@
     @apply text-foreground h-screen w-screen overflow-hidden;
     background: transparent;
   }
+}
 
-  /* Phosphor Icons alignment */
-  i[class*='ph-'] {
+@layer components {
+  /* Codicon sizing & alignment */
+  i.codicon[class*='codicon-'] {
+    font-size: inherit;
     display: inline-flex;
     align-items: center;
     justify-content: center;

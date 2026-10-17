@@ -153,7 +153,7 @@ const PackCard: Component<PackCardProps> = (props) => {
     }
   }
 
-  const Spinner = () => <i class="ph ph-spinner animate-spin" />
+  const Spinner = () => <i class="codicon codicon-loading animate-spin" />
 
   return (
     <Card class="group/card flex flex-col p-6 transition-shadow hover:shadow-lg">
@@ -170,7 +170,7 @@ const PackCard: Component<PackCardProps> = (props) => {
               when={props.pack.icon}
               fallback={
                 <div class="bg-muted text-muted-foreground group-hover:text-primary flex h-full w-full items-center justify-center transition-colors">
-                  <i class="ph ph-image text-2xl" />
+                  <i class="codicon codicon-file-media text-2xl" />
                 </div>
               }
             >
@@ -180,14 +180,14 @@ const PackCard: Component<PackCardProps> = (props) => {
                 class="h-full w-full rounded-full object-cover"
               />
               <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
-                <i class="ph ph-image text-xl text-white" />
+                <i class="codicon codicon-file-media text-xl text-white" />
               </div>
               <button
                 onClick={handleRemoveIcon}
                 class="bg-muted hover:bg-accent absolute top-0.5 right-0.5 z-10 flex h-5 w-5 items-center justify-center rounded-full opacity-0 transition-opacity group-hover:opacity-100"
                 title="Remove icon"
               >
-                <i class="ph-bold ph-x text-foreground text-xs" />
+                <i class="codicon codicon-close text-foreground text-xs" />
               </button>
             </Show>
             <Show when={uploadingIcon()}>
@@ -222,7 +222,7 @@ const PackCard: Component<PackCardProps> = (props) => {
                   disabled={installing()}
                 >
                   <Show when={!installing()} fallback={<Spinner />}>
-                    <i class="ph ph-download-simple" />
+                    <i class="codicon codicon-cloud-download" />
                   </Show>
                 </Button>
               )}
@@ -241,7 +241,7 @@ const PackCard: Component<PackCardProps> = (props) => {
                   disabled={uninstalling()}
                 >
                   <Show when={!uninstalling()} fallback={<Spinner />}>
-                    <i class="ph ph-upload-simple" />
+                    <i class="codicon codicon-cloud-upload" />
                   </Show>
                 </Button>
               )}
@@ -253,7 +253,7 @@ const PackCard: Component<PackCardProps> = (props) => {
             <TooltipTrigger
               as={(p: Record<string, unknown>) => (
                 <Button {...p} variant="ghost" size="icon" onClick={handleEdit}>
-                  <i class="ph ph-pencil-simple" />
+                  <i class="codicon codicon-pencil" />
                 </Button>
               )}
             />
@@ -264,7 +264,7 @@ const PackCard: Component<PackCardProps> = (props) => {
             <TooltipTrigger
               as={(p: Record<string, unknown>) => (
                 <Button {...p} variant="ghost" size="icon" onClick={handleDelete}>
-                  <i class="ph ph-trash" />
+                  <i class="codicon codicon-trash" />
                 </Button>
               )}
             />
@@ -295,7 +295,7 @@ const PackCard: Component<PackCardProps> = (props) => {
           >
             <Show
               when={building()}
-              fallback={<i class="ph ph-hammer" style={{ 'font-size': '16px' }} />}
+              fallback={<i class="codicon codicon-build" style={{ 'font-size': '16px' }} />}
             >
               <Spinner />
             </Show>

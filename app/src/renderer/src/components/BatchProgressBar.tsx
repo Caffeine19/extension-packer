@@ -64,7 +64,8 @@ const BatchProgressBar: Component<BatchProgressBarProps> = (props) => {
     ].join(' ')
   }
 
-  const iconClass = () => (props.variant === 'build' ? 'ph ph-hammer' : 'ph ph-download-simple')
+  const iconClass = () =>
+    props.variant === 'build' ? 'codicon codicon-build' : 'codicon codicon-cloud-download'
 
   const accentText = () => (props.variant === 'build' ? 'text-blue-400' : 'text-emerald-400')
 

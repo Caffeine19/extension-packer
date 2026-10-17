@@ -90,7 +90,7 @@ const IgnoredExtensionsView: Component<IgnoredExtensionsViewProps> = (props) => 
             <TextField class="flex-1">
               <div class="relative">
                 <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <i class="ph ph-magnifying-glass text-muted-foreground text-xl" />
+                  <i class="codicon codicon-search text-muted-foreground text-xl" />
                 </div>
                 <TextFieldInput
                   type="text"
@@ -106,14 +106,14 @@ const IgnoredExtensionsView: Component<IgnoredExtensionsViewProps> = (props) => 
                       class="text-muted-foreground hover:text-foreground focus:outline-none"
                       title="Clear search"
                     >
-                      <i class="ph ph-x text-xl" />
+                      <i class="codicon codicon-close text-xl" />
                     </button>
                   </div>
                 </Show>
               </div>
             </TextField>
             <Button variant="secondary" size="sm" onClick={handleClearAll}>
-              <i class="ph ph-trash" style={{ 'font-size': '16px' }} />
+              <i class="codicon codicon-trash" style={{ 'font-size': '16px' }} />
               Clear All
             </Button>
           </div>
@@ -126,7 +126,7 @@ const IgnoredExtensionsView: Component<IgnoredExtensionsViewProps> = (props) => 
           fallback={
             <div class="py-12 text-center">
               <div class="text-muted-foreground mb-4">
-                <i class="ph ph-eye-slash mx-auto block text-7xl" />
+                <i class="codicon codicon-eye-closed mx-auto block text-7xl" />
               </div>
               <Show
                 when={searchQuery()}
@@ -146,7 +146,7 @@ const IgnoredExtensionsView: Component<IgnoredExtensionsViewProps> = (props) => 
                     Try adjusting your search terms or clearing the search.
                   </p>
                   <Button onClick={clearSearch} size="sm">
-                    <i class="ph ph-x" style={{ 'font-size': '16px' }} />
+                    <i class="codicon codicon-close" style={{ 'font-size': '16px' }} />
                     Clear Search
                   </Button>
                 </div>
@@ -192,7 +192,7 @@ const IgnoredExtensionsView: Component<IgnoredExtensionsViewProps> = (props) => 
                         onClick={() => props.onRemoveFromIgnored(extensionId)}
                         class="ml-4 flex-shrink-0"
                       >
-                        <i class="ph ph-minus-circle" style={{ 'font-size': '16px' }} />
+                        <i class="codicon codicon-remove" style={{ 'font-size': '16px' }} />
                         Remove
                       </Button>
                     </div>

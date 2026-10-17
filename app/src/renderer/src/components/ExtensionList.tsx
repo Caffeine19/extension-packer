@@ -145,7 +145,7 @@ const ExtensionList: Component<ExtensionListProps> = (props) => {
           <TextField class="flex-1">
             <div class="relative">
               <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                <i class="ph ph-magnifying-glass text-muted-foreground text-xl" />
+                <i class="codicon codicon-search text-muted-foreground text-xl" />
               </div>
 
               <TextFieldInput
@@ -163,7 +163,7 @@ const ExtensionList: Component<ExtensionListProps> = (props) => {
                     class="text-muted-foreground hover:text-foreground focus:outline-none"
                     title="Clear search"
                   >
-                    <i class="ph ph-x text-xl" />
+                    <i class="codicon codicon-close text-xl" />
                   </button>
                 </div>
               </Show>
@@ -178,7 +178,7 @@ const ExtensionList: Component<ExtensionListProps> = (props) => {
               variant="secondary"
               class="whitespace-nowrap"
             >
-              <i class="ph ph-arrows-clockwise" />
+              <i class="codicon codicon-refresh" />
               {props.loading ? 'Loading...' : 'Reload'}
             </Button>
           </Show>
@@ -191,7 +191,7 @@ const ExtensionList: Component<ExtensionListProps> = (props) => {
           fallback={
             <div class="text-muted-foreground py-12 text-center">
               <div class="mb-4 text-4xl">
-                <i class="ph ph-package" />
+                <i class="codicon codicon-package" />
               </div>
               <Show
                 when={searchQuery()}
@@ -218,7 +218,7 @@ const ExtensionList: Component<ExtensionListProps> = (props) => {
                   <p class="text-foreground text-lg font-medium">No extensions match your search</p>
                   <p class="text-sm">Try adjusting your search terms or clearing the search.</p>
                   <Button onClick={clearSearch} size="sm" class="mt-2">
-                    <i class="ph ph-x" style={{ 'font-size': '16px' }} />
+                    <i class="codicon codicon-close" style={{ 'font-size': '16px' }} />
                     Clear Search
                   </Button>
                 </div>

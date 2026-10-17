@@ -28,11 +28,11 @@ const UninstallPackDialog: Component<UninstallPackDialogProps> = (props) => {
         </AlertDialogDescription>
         <div class="mt-4 flex justify-end gap-3">
           <Button variant="outline" onClick={() => props.onOpenChange(false)}>
-            <i class="ph ph-x" style={{ 'font-size': '16px' }} />
+            <i class="codicon codicon-close" style={{ 'font-size': '16px' }} />
             Cancel
           </Button>
           <Button variant="destructive" onClick={props.onConfirm}>
-            <i class="ph ph-upload-simple" style={{ 'font-size': '16px' }} />
+            <i class="codicon codicon-cloud-upload" style={{ 'font-size': '16px' }} />
             Uninstall
           </Button>
         </div>
