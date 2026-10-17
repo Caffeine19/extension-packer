@@ -1,9 +1,10 @@
 import { Toaster as SonnerToaster } from 'solid-sonner'
+import { resolvedTheme } from '@renderer/stores/theme'
 
 const Toaster = () => {
   return (
     <SonnerToaster
-      theme="dark"
+      theme={resolvedTheme()}
       class="toaster"
       toastOptions={{
         classNames: {
@@ -15,8 +16,8 @@ const Toaster = () => {
           cancelButton: 'bg-muted text-muted-foreground text-xs',
           closeButton: 'bg-background border border-border text-foreground',
           error: 'bg-destructive/10 border-destructive/50 text-foreground',
-          success: 'border-green-500/30',
-          warning: 'border-yellow-500/30'
+          success: 'border-success-foreground/30',
+          warning: 'border-warning-foreground/30'
         }
       }}
     />

@@ -1,4 +1,4 @@
-import { app, shell, BrowserWindow, ipcMain, protocol, net, Menu } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, protocol, net, Menu, nativeTheme } from 'electron'
 import { join } from 'path'
 import { pathToFileURL } from 'url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
@@ -39,13 +39,34 @@ import type {
   GetIgnoredExtensions,
   ToggleIgnoredExtension
 } from '@shared/extension'
-import type { GetSettings, UpdateSettings } from '@shared/settings'
+import type { GetSettings, UpdateSettings, ThemeMode } from '@shared/settings'
 import { defineIPC, IPCChannel } from './utils/defineIPC'
 
 // Register custom protocol for pack icons
 protocol.registerSchemesAsPrivileged([
   { scheme: 'pack-icon', privileges: { bypassCSP: true, supportFetchAPI: true } }
 ])
+
+function titleBarOverlayOptions(): Electron.TitleBarOverlayOptions {
+  return {
+    color: '#00000000',
+    symbolColor: nativeTheme.shouldUseDarkColors ? '#ffffff' : '#000000',
+    height: 40
+  }
+}
+
+function applyTitleBarOverlayToAll(): void {
+  if (process.platform === 'darwin') return
+  for (const win of BrowserWindow.getAllWindows()) {
+    win.setTitleBarOverlay(titleBarOverlayOptions())
+  }
+}
+
+// Native chrome (title bar symbols, vibrancy tint) follows the configured theme
+function syncNativeTheme(theme: ThemeMode): void {
+  nativeTheme.themeSource = theme
+  applyTitleBarOverlayToAll()
+}
 
 function createWindow(): BrowserWindow {
   const vibrancyOptions: Electron.BrowserWindowConstructorOptions = {
@@ -55,11 +76,7 @@ function createWindow(): BrowserWindow {
   }
 
   const customTitleBarOptions: Electron.BrowserWindowConstructorOptions = {
-    titleBarOverlay: {
-      color: '#00000000',
-      symbolColor: '#000000',
-      height: 40
-    },
+    titleBarOverlay: titleBarOverlayOptions(),
     titleBarStyle: 'hidden'
   }
 
@@ -437,12 +454,19 @@ app.whenReady().then(async () => {
   defineIPC.handle<UpdateSettings>(ipcMain, IPCChannel.UPDATE_SETTINGS, async (_, settings) => {
     try {
       const updated = await updateSettings(settings)
+      if (settings.theme !== undefined) {
+        syncNativeTheme(updated.theme)
+      }
       return { success: true, data: updated }
     } catch (error) {
       console.error('Failed to update settings:', error)
       return { success: false, msg: error instanceof Error ? error.message : 'Unknown error' }
     }
   })
+
+  // Native chrome (title bar symbols, vibrancy tint) follows the configured theme
+  syncNativeTheme((await getSettings()).theme)
+  nativeTheme.on('updated', applyTitleBarOverlayToAll)
 
   const mainWindow = createWindow()
   buildMenu(mainWindow)

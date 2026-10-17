@@ -10,35 +10,73 @@ interface SidebarProps {
   packsCount: () => number
 }
 
-const Sidebar: Component<SidebarProps> = (props) => {
-  const location = useLocation()
+interface SidebarTab {
+  path: string
+  label: string
+  icon: string
+  count?: () => number
+}
 
-  const sidebarItems = createMemo(() => [
+const SidebarTabItem: Component<{ tab: SidebarTab }> = (props) => {
+  const location = useLocation()
+  const active = () =>
+    location.pathname === props.tab.path ||
+    (props.tab.path === '/extensions' && location.pathname === '/')
+
+  return (
+    <A
+      href={props.tab.path}
+      class={cn(
+        'flex w-full items-center rounded-md px-3 py-2.5 text-left transition-colors duration-200',
+        active()
+          ? 'bg-sidebar-primary text-sidebar-primary-foreground'
+          : 'text-sidebar-foreground hover:bg-sidebar-primary/20 hover:text-sidebar-accent-foreground'
+      )}
+    >
+      <i class={`${props.tab.icon} mr-3 text-lg`} />
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium">{props.tab.label}</span>
+          <Show when={props.tab.count?.()}>
+            <Badge
+              round
+              class={cn(
+                'ml-2 text-[10px]',
+                active() &&
+                  'bg-sidebar-primary-foreground/20 text-sidebar-primary-foreground border-transparent'
+              )}
+            >
+              {props.tab.count?.()}
+            </Badge>
+          </Show>
+        </div>
+      </div>
+    </A>
+  )
+}
+
+const Sidebar: Component<SidebarProps> = (props) => {
+  const tabs = createMemo<SidebarTab[]>(() => [
     {
-      id: 'extensions' as const,
       path: '/extensions',
       label: 'Extensions',
       icon: 'codicon codicon-extensions',
       count: props.extensionsCount
     },
     {
-      id: 'packs' as const,
       path: '/packs',
       label: 'Packs',
       icon: 'codicon codicon-package',
       count: props.packsCount
     },
     {
-      id: 'ignored' as const,
       path: '/ignored',
       label: 'Ignored',
       icon: 'codicon codicon-circle-slash',
       count: props.ignoredExtensionsCount
-    }
+    },
+    { path: '/settings', label: 'Settings', icon: 'codicon codicon-settings-gear' }
   ])
-
-  const isActive = (path: string) =>
-    location.pathname === path || (path === '/extensions' && location.pathname === '/')
 
   return (
     <div
@@ -56,59 +94,14 @@ const Sidebar: Component<SidebarProps> = (props) => {
         </div>
       </div>
 
-      <div class="mx-8 h-px bg-zinc-600/60" />
+      <div class="bg-divider/60 mx-8 h-px" />
 
       {/* Navigation Items */}
       <nav class="flex-1 space-y-4 p-4" style={{ '-webkit-app-region': 'no-drag' }}>
-        <For each={sidebarItems()}>
-          {(item) => (
-            <A
-              href={item.path}
-              class={cn(
-                'flex w-full items-center rounded-md px-3 py-2.5 text-left transition-colors duration-200',
-                isActive(item.path)
-                  ? 'bg-sidebar-primary text-sidebar-primary-foreground'
-                  : 'text-sidebar-foreground hover:bg-sidebar-primary/40 hover:text-sidebar-accent-foreground'
-              )}
-            >
-              <i class={`${item.icon} mr-3 text-lg`} />
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-sm font-medium">{item.label}</span>
-                  <Show when={item.count() > 0}>
-                    <Badge
-                      variant={'default'}
-                      round
-                      class={cn(
-                        'ml-2 text-[10px]',
-                        isActive(item.path) &&
-                          'bg-sidebar-primary-foreground/20 text-sidebar-primary-foreground border-transparent'
-                      )}
-                    >
-                      {item.count()}
-                    </Badge>
-                  </Show>
-                </div>
-              </div>
-            </A>
-          )}
-        </For>
-
-        <A
-          href="/settings"
-          class={cn(
-            'flex w-full items-center rounded-md px-3 py-2 text-left transition-colors duration-200',
-            isActive('/settings')
-              ? 'bg-sidebar-primary text-sidebar-primary-foreground'
-              : 'text-sidebar-foreground hover:bg-sidebar-primary/40 hover:text-sidebar-accent-foreground'
-          )}
-        >
-          <i class="codicon codicon-settings-gear mr-3 text-lg" />
-          <span class="text-sm font-medium">Settings</span>
-        </A>
+        <For each={tabs()}>{(tab) => <SidebarTabItem tab={tab} />}</For>
       </nav>
 
-      <div class="mx-8 h-px bg-zinc-600/60" />
+      <div class="bg-divider/60 mx-8 h-px" />
 
       {/* Footer */}
       <div class="p-4">

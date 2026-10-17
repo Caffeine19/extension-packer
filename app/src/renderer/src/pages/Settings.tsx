@@ -1,7 +1,9 @@
 import type { Component } from 'solid-js'
 import { onMount } from 'solid-js'
 import { useSettingsStore } from '../stores/settings'
+import type { ThemeMode } from '@shared/settings'
 import { Checkbox, CheckboxLabel } from '../components/ui/Checkbox'
+import { RadioGroup, RadioGroupItem, RadioGroupItemLabel } from '../components/ui/RadioGroup'
 
 const Settings: Component = () => {
   const { settings, handleGetSettings, handleUpdateSettings } = useSettingsStore()
@@ -29,6 +31,30 @@ const Settings: Component = () => {
                 of the stable version.
               </CheckboxLabel>
             </Checkbox>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p class="text-foreground text-sm">Appearance</p>
+
+            <RadioGroup
+              value={settings().theme}
+              onChange={(theme: string) => handleUpdateSettings({ theme: theme as ThemeMode })}
+              class="flex items-center gap-6"
+            >
+              <RadioGroupItem value="system">
+                <RadioGroupItemLabel>System</RadioGroupItemLabel>
+              </RadioGroupItem>
+              <RadioGroupItem value="light">
+                <RadioGroupItemLabel>Light</RadioGroupItemLabel>
+              </RadioGroupItem>
+              <RadioGroupItem value="dark">
+                <RadioGroupItemLabel>Dark</RadioGroupItemLabel>
+              </RadioGroupItem>
+            </RadioGroup>
+
+            <p class="text-muted-foreground text-xs">
+              System follows the appearance of your operating system.
+            </p>
           </div>
         </div>
       </main>

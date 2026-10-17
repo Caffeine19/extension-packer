@@ -67,19 +67,22 @@ const BatchProgressBar: Component<BatchProgressBarProps> = (props) => {
   const iconClass = () =>
     props.variant === 'build' ? 'codicon codicon-build' : 'codicon codicon-cloud-download'
 
-  const accentText = () => (props.variant === 'build' ? 'text-blue-400' : 'text-emerald-400')
+  const accentText = () => (props.variant === 'build' ? 'text-build' : 'text-install')
 
-  const panelBg = () => (props.variant === 'build' ? 'bg-blue-500/10' : 'bg-emerald-500/10')
+  const panelBg = () => (props.variant === 'build' ? 'bg-build/10' : 'bg-install/10')
 
   const trackStroke = () =>
-    props.variant === 'build' ? 'rgb(30 58 138 / 0.55)' : 'rgb(6 78 59 / 0.55)'
+    props.variant === 'build'
+      ? 'hsl(var(--build-track) / 0.55)'
+      : 'hsl(var(--install-track) / 0.55)'
 
-  const progressStroke = () => (props.variant === 'build' ? '#60a5fa' : '#34d399')
+  const progressStroke = () =>
+    props.variant === 'build' ? 'hsl(var(--build))' : 'hsl(var(--install))'
 
   return (
     <div
       ref={el}
-      class={`animate-batch-progress-enter pointer-events-auto relative w-[26rem] max-w-[calc(100vw-2rem)] rounded-lg px-4 py-3 shadow-lg ring-1 ring-black/10 backdrop-blur-sm ${panelBg()}`}
+      class={`animate-batch-progress-enter pointer-events-auto relative w-[26rem] max-w-[calc(100vw-2rem)] rounded-lg px-4 py-3 shadow-lg backdrop-blur-sm ${panelBg()}`}
     >
       <svg class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
         <Show when={path()}>

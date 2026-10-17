@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import '@vscode/codicons/dist/codicon.css' layer(components);
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -13,8 +15,8 @@
     --input: 240 5.9% 90%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 224.3 76.3% 48%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
     --accent: 240 4.8% 95.9%;
@@ -29,12 +31,19 @@
     --warning-foreground: 25 95% 53%;
     --error: 0 93% 94%;
     --error-foreground: 0 84% 60%;
-    --ring: 240 5.9% 10%;
+    --scrim: 0 0% 0%;
+    --scrim-foreground: 0 0% 100%;
+    --divider: 240 5% 65%;
+    --build: 221 83% 53%;
+    --build-track: 213 97% 87%;
+    --install: 163 94% 24%;
+    --install-track: 152 76% 80%;
+    --ring: 224.3 76.3% 48%;
     --radius: 0.5rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
@@ -61,14 +70,21 @@
     --secondary-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --info: 204 94% 94%;
-    --info-foreground: 199 89% 48%;
-    --success: 149 80% 90%;
-    --success-foreground: 160 84% 39%;
-    --warning: 48 96% 89%;
-    --warning-foreground: 25 95% 53%;
-    --error: 0 93% 94%;
-    --error-foreground: 0 84% 60%;
+    --info: 204 70% 14%;
+    --info-foreground: 199 90% 72%;
+    --success: 160 70% 13%;
+    --success-foreground: 152 70% 68%;
+    --warning: 32 70% 14%;
+    --warning-foreground: 35 92% 68%;
+    --error: 0 65% 15%;
+    --error-foreground: 0 90% 72%;
+    --scrim: 0 0% 0%;
+    --scrim-foreground: 0 0% 100%;
+    --divider: 240 5% 34%;
+    --build: 213.1 93.9% 67.8%;
+    --build-track: 224.4 64.3% 32.9%;
+    --install: 158.1 64.4% 51.6%;
+    --install-track: 164.2 85.7% 16.5%;
     --ring: 224.3 76.3% 48%;
     --radius: 0.5rem;
     --sidebar-background: 240 5.9% 10%;
@@ -109,6 +125,13 @@
   --color-warning-foreground: hsl(var(--warning-foreground));
   --color-error: hsl(var(--error));
   --color-error-foreground: hsl(var(--error-foreground));
+  --color-scrim: hsl(var(--scrim));
+  --color-scrim-foreground: hsl(var(--scrim-foreground));
+  --color-divider: hsl(var(--divider));
+  --color-build: hsl(var(--build));
+  --color-build-track: hsl(var(--build-track));
+  --color-install: hsl(var(--install));
+  --color-install-track: hsl(var(--install-track));
   --color-ring: hsl(var(--ring));
   --color-sidebar-background: hsl(var(--sidebar-background));
   --color-sidebar-foreground: hsl(var(--sidebar-foreground));

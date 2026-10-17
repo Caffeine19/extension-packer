@@ -182,8 +182,8 @@ const PackCard: Component<PackCardProps> = (props) => {
                 />
               </div>
 
-              <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/70 opacity-0 transition-opacity group-hover:opacity-100">
-                <i class="codicon codicon-device-camera text-xl text-white" />
+              <div class="bg-scrim/70 absolute inset-0 flex items-center justify-center rounded-full opacity-0 transition-opacity group-hover:opacity-100">
+                <i class="codicon codicon-device-camera text-scrim-foreground text-xl" />
               </div>
               <button
                 onClick={handleRemoveIcon}
@@ -194,7 +194,7 @@ const PackCard: Component<PackCardProps> = (props) => {
               </button>
             </Show>
             <Show when={uploadingIcon()}>
-              <div class="absolute inset-0 flex items-center justify-center bg-black/60">
+              <div class="bg-scrim/60 absolute inset-0 flex items-center justify-center">
                 <Spinner />
               </div>
             </Show>

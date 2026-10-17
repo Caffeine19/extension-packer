@@ -37,7 +37,7 @@ const Layout: Component<RouteSectionProps> = (props) => {
   const ignoredExtensionsCount = () => ignoredExtensions().length
 
   return (
-    <div class="flex h-screen w-screen overflow-hidden bg-black/20">
+    <div class="bg-scrim/20 flex h-screen w-screen overflow-hidden">
       {/* Sidebar */}
       <Sidebar
         extensionsCount={extensionsCount}
@@ -46,7 +46,7 @@ const Layout: Component<RouteSectionProps> = (props) => {
       />
 
       <div class="flex flex-1 overflow-hidden py-2 pr-2">
-        <div class="bg-background flex flex-1 flex-col overflow-hidden rounded-lg border border-zinc-600/50">
+        <div class="bg-background border-divider/50 flex flex-1 flex-col overflow-hidden rounded-lg border">
           {props.children}
         </div>
       </div>
