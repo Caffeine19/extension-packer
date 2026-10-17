@@ -17,7 +17,7 @@ const Settings: Component = () => {
 
         <div class="mt-6 space-y-6">
           <div class="flex flex-col gap-2">
-            <p class="text-foreground font-mono text-sm">Use VS Code Insiders</p>
+            <p class="text-foreground text-sm">Use VS Code Insiders</p>
 
             <Checkbox
               class="items-center"
