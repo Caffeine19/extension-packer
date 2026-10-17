@@ -57,7 +57,6 @@ const Extensions: Component = () => {
               extensions={filteredExtensions()}
               unpackedExtensions={unpackedExtensions()}
               title="VS Code Extensions"
-              showCount={true}
               availablePacks={extensionPacks()}
               onAddToPack={handleAddExtensionToPack}
               onToggleIgnore={handleToggleIgnore}

@@ -2,7 +2,6 @@ import type { Component, JSX } from 'solid-js'
 import { For, Show, createSignal, createMemo } from 'solid-js'
 import ExtensionCard, { type ExtensionData, type ExtensionPack } from './ExtensionCard'
 import { searchMultipleFields, createDebouncedSetter } from '../lib/searchUtils'
-import { Badge } from './ui/Badge'
 import { Button } from './ui/Button'
 import { Checkbox, CheckboxLabel } from './ui/Checkbox'
 import { TextField, TextFieldInput } from './ui/TextField'
@@ -14,7 +13,6 @@ interface ExtensionListProps {
   extensions: ExtensionData[]
   unpackedExtensions?: ExtensionData[]
   title?: JSX.Element
-  showCount?: boolean
   availablePacks?: ExtensionPack[]
   onAddToPack?: (extensionId: string, packName: string) => void
   onToggleIgnore?: (extensionId: string, isIgnored: boolean) => void
@@ -97,23 +95,6 @@ const ExtensionList: Component<ExtensionListProps> = (props) => {
               <h2 class="text-2xl font-bold tracking-tight">{tabTitle()}</h2>
             </Show>
           </div>
-
-          <Show when={props.showCount}>
-            <div class="flex items-center gap-2">
-              <Show
-                when={searchQuery()}
-                fallback={
-                  <Badge variant="default" round>
-                    {filteredExtensions().length}
-                  </Badge>
-                }
-              >
-                <Badge variant="default" round>
-                  {filteredExtensions().length} / {props.extensions.length}
-                </Badge>
-              </Show>
-            </div>
-          </Show>
         </div>
 
         <Show when={props.unpackedExtensions}>

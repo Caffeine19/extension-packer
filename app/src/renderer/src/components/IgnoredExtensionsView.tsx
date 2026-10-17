@@ -1,7 +1,6 @@
 import type { Component } from 'solid-js'
 import { createSignal, Show, For, createMemo } from 'solid-js'
 import { searchMultipleFields, createDebouncedSetter } from '../lib/searchUtils'
-import { Badge } from './ui/Badge'
 import { Button } from './ui/Button'
 import { Card } from './ui/Card'
 import { Separator } from './ui/Separator'
@@ -71,16 +70,6 @@ const IgnoredExtensionsView: Component<IgnoredExtensionsViewProps> = (props) => 
             <p class="text-muted-foreground mt-1 text-sm">
               Extensions that will not be available for adding to extension packs
             </p>
-          </div>
-          <div class="flex items-center gap-2">
-            <Badge variant="default" round>
-              {filteredIgnoredExtensions().length}
-            </Badge>
-            <Show when={searchQuery()}>
-              <Badge variant="default" round>
-                {filteredIgnoredExtensions().length} of {props.ignoredExtensions.length} Found
-              </Badge>
-            </Show>
           </div>
         </div>
 

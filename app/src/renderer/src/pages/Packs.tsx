@@ -4,7 +4,6 @@ import { usePackStore } from '../stores/pack'
 import { useExtensionStore } from '../stores/extension'
 import PackCard, { type ExtensionInfo } from '../components/PackCard'
 import PackFormDialog from '../components/PackFormDialog'
-import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { TextField, TextFieldInput } from '../components/ui/TextField'
 import BatchProgressBar from '../components/BatchProgressBar'
@@ -84,22 +83,6 @@ const Packs: Component = () => {
       <div class="flex shrink-0 flex-col gap-4 px-6 pt-4 pb-2">
         <div class="flex min-h-[40px] items-center justify-between">
           <h2 class="text-2xl font-bold tracking-tight">Extension Packs</h2>
-          <Show when={extensionPacks().length > 0}>
-            <div class="flex items-center gap-2">
-              <Show
-                when={packSearchQuery()}
-                fallback={
-                  <Badge variant="default" round>
-                    {filteredExtensionPacks().length}
-                  </Badge>
-                }
-              >
-                <Badge variant="default" round>
-                  {filteredExtensionPacks().length} / {extensionPacks().length}
-                </Badge>
-              </Show>
-            </div>
-          </Show>
         </div>
 
         <div class="flex items-center gap-3">
