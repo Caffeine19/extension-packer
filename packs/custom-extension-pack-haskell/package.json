@@ -14,7 +14,8 @@
     "mogeko.haskell-extension-pack",
     "meowcolm024.runner2",
     "hoovercj.haskell-linter",
-    "justusadam.language-haskell"
+    "justusadam.language-haskell",
+    "haskell.language-haskell"
   ],
   "icon": "icon.png"
 }
