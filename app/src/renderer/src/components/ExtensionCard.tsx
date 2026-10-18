@@ -76,12 +76,6 @@ const ExtensionCard: Component<ExtensionCardProps> = (props) => {
     return pack.extensionPack.includes(props.extension.id)
   }
 
-  const getPacksContainingExtension = (): ExtensionPack[] => {
-    return (
-      props.availablePacks?.filter((pack) => pack.extensionPack.includes(props.extension.id)) || []
-    )
-  }
-
   const handleToggleIgnore = async (): Promise<void> => {
     const newIgnoredState = !props.extension.isIgnored
     props.onToggleIgnore?.(props.extension.id, newIgnoredState)
@@ -123,21 +117,6 @@ const ExtensionCard: Component<ExtensionCardProps> = (props) => {
                 Ignored
               </Badge>
             )}
-            {props.extension.preRelease && (
-              <Badge variant="default" round>
-                Pre-release
-              </Badge>
-            )}
-            {props.extension.preview && (
-              <Badge variant="default" round>
-                Preview
-              </Badge>
-            )}
-            {props.extension.updated && (
-              <Badge variant="success" round>
-                Updated
-              </Badge>
-            )}
           </div>
 
           <p class="text-muted-foreground mb-2 text-sm">by {getPublisherName()}</p>
@@ -150,19 +129,6 @@ const ExtensionCard: Component<ExtensionCardProps> = (props) => {
           <p class="text-muted-foreground mt-2 truncate text-sm" title={props.extension.id}>
             ID: {props.extension.id}
           </p>
-          {/* Pack Tags */}
-          <Show when={getPacksContainingExtension().length > 0}>
-            <div class="mt-2 flex flex-wrap items-center gap-1">
-              <span class="text-muted-foreground mr-1 text-sm">In packs:</span>
-              <For each={getPacksContainingExtension()}>
-                {(pack) => (
-                  <Badge variant="secondary" round class="text-[10px]">
-                    {extractPackKeyword(pack.displayName)}
-                  </Badge>
-                )}
-              </For>
-            </div>
-          </Show>
         </div>
 
         {/* Action Buttons */}
