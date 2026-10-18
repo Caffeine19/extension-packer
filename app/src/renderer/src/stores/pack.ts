@@ -187,7 +187,12 @@ const handleBuildAllPacks = async (): Promise<void> => {
   const packs = extensionPacks()
   if (packs.length === 0) return
   setBuildingAll(true)
-  setBuildProgress({ current: 0, total: packs.length, currentPackName: '', currentPackDisplayName: '' })
+  setBuildProgress({
+    current: 0,
+    total: packs.length,
+    currentPackName: '',
+    currentPackDisplayName: ''
+  })
   let successCount = 0
   let failCount = 0
   try {
@@ -225,7 +230,12 @@ const handleInstallAllPacks = async (): Promise<void> => {
   const packs = extensionPacks()
   if (packs.length === 0) return
   setInstallingAll(true)
-  setInstallProgress({ current: 0, total: packs.length, currentPackName: '', currentPackDisplayName: '' })
+  setInstallProgress({
+    current: 0,
+    total: packs.length,
+    currentPackName: '',
+    currentPackDisplayName: ''
+  })
   let successCount = 0
   let failCount = 0
   try {
@@ -249,9 +259,7 @@ const handleInstallAllPacks = async (): Promise<void> => {
       }
     }
     if (failCount === 0) {
-      toast.success(`All ${successCount} packs installed successfully!`, {
-        description: 'Restart VS Code to activate.'
-      })
+      toast.success(`All ${successCount} packs installed successfully!`)
     } else {
       toast.warning(`Installed ${successCount} packs, ${failCount} failed`)
     }

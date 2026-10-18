@@ -89,9 +89,7 @@ const PackCard: Component<PackCardProps> = (props) => {
     try {
       const result = await props.onInstall?.(props.pack.name)
       if (result?.success) {
-        toast.success(`"${props.pack.displayName}" installed`, {
-          description: 'Restart VS Code to activate.'
-        })
+        toast.success(`"${props.pack.displayName}" installed`)
       } else {
         toast.error('Failed to install', {
           description: result?.msg || 'Unknown error'
@@ -115,9 +113,7 @@ const PackCard: Component<PackCardProps> = (props) => {
     try {
       const result = await props.onUninstall?.(props.pack.name)
       if (result?.success) {
-        toast.success(`"${props.pack.displayName}" uninstalled`, {
-          description: 'Restart VS Code to take effect.'
-        })
+        toast.success(`"${props.pack.displayName}" uninstalled`)
       } else {
         toast.error('Failed to uninstall', {
           description: result?.msg || 'Unknown error'

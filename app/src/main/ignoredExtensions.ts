@@ -1,20 +1,39 @@
 import { app } from 'electron'
 import { join } from 'path'
 import { promises as fs } from 'fs'
+import { getPacksDirectory } from './extensionPacks'
 
 export interface IgnoredExtensionsData {
   ignoredExtensions: string[]
   lastUpdated: string
 }
 
-const IGNORED_EXTENSIONS_FILE = 'ignored-extensions.json'
+const IGNORED_EXTENSIONS_FILE = 'ignored.json'
+const LEGACY_IGNORED_EXTENSIONS_FILE = 'ignored-extensions.json'
 
 /**
  * Get the path to the ignored extensions file
  */
 function getIgnoredExtensionsFilePath(): string {
-  const userDataPath = app.getPath('userData')
-  return join(userDataPath, IGNORED_EXTENSIONS_FILE)
+  return join(getPacksDirectory(), IGNORED_EXTENSIONS_FILE)
+}
+
+/**
+ * Migrate the legacy userData file into the packs directory
+ */
+async function loadLegacyIgnoredExtensions(): Promise<string[]> {
+  try {
+    const legacyPath = join(app.getPath('userData'), LEGACY_IGNORED_EXTENSIONS_FILE)
+    const fileContent = await fs.readFile(legacyPath, 'utf-8')
+    const data: IgnoredExtensionsData = JSON.parse(fileContent)
+    const ignoredExtensions = data.ignoredExtensions || []
+    if (ignoredExtensions.length > 0) {
+      await saveIgnoredExtensions(ignoredExtensions)
+    }
+    return ignoredExtensions
+  } catch {
+    return []
+  }
 }
 
 /**
@@ -27,9 +46,9 @@ export async function loadIgnoredExtensions(): Promise<string[]> {
     const data: IgnoredExtensionsData = JSON.parse(fileContent)
     return data.ignoredExtensions || []
   } catch (error) {
-    // File doesn't exist or is corrupted, return empty array
+    // File doesn't exist yet, fall back to the legacy userData file
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-      return []
+      return await loadLegacyIgnoredExtensions()
     }
     throw new Error(
       `Failed to load ignored extensions: ${error instanceof Error ? error.message : 'Unknown error'}`
@@ -43,6 +62,7 @@ export async function loadIgnoredExtensions(): Promise<string[]> {
 export async function saveIgnoredExtensions(ignoredExtensions: string[]): Promise<void> {
   try {
     const filePath = getIgnoredExtensionsFilePath()
+    await fs.mkdir(getPacksDirectory(), { recursive: true })
     const data: IgnoredExtensionsData = {
       ignoredExtensions,
       lastUpdated: new Date().toISOString()

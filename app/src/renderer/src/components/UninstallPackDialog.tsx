@@ -22,9 +22,6 @@ const UninstallPackDialog: Component<UninstallPackDialogProps> = (props) => {
         <AlertDialogDescription>
           <p class="mb-1">Are you sure you want to uninstall</p>
           <p class="text-foreground mb-4 font-medium">{props.displayName}?</p>
-          <p class="text-muted-foreground text-xs">
-            You will need to restart VS Code for the change to take effect.
-          </p>
         </AlertDialogDescription>
         <div class="mt-4 flex justify-end gap-3">
           <Button variant="outline" onClick={() => props.onOpenChange(false)}>

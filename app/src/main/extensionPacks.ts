@@ -13,7 +13,7 @@ const getUserShell = (): string => process.env.SHELL || '/bin/zsh'
 /**
  * Get the packs directory path for both development and production
  */
-function getPacksDirectory(): string {
+export function getPacksDirectory(): string {
   // In development, use the relative path
   if (process.env.NODE_ENV === 'development' || !app.isPackaged) {
     return path.join(process.cwd(), '..', 'packs')
@@ -173,8 +173,7 @@ ${extensions.length > 0 ? extensions.map((ext) => `- ${ext}`).join('\n') : '- No
 ## Installation
 
 1. Copy this folder to your VS Code extensions directory
-2. Restart VS Code
-3. The extension pack will be available in the Extensions view
+2. The extension pack will be available in the Extensions view
 `
 
   const readmePath = path.join(packDir, 'README.md')
