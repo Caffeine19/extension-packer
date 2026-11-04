@@ -6,6 +6,7 @@ import Extensions from './pages/Extensions'
 import Packs from './pages/Packs'
 import Ignored from './pages/Ignored'
 import Settings from './pages/Settings'
+import Diff from './pages/Diff'
 import { useExtensionStore } from './stores/extension'
 import { usePackStore } from './stores/pack'
 import { Toaster } from './components/ui/Sonner'
@@ -72,6 +73,7 @@ const App: Component = () => {
         <Route path="/extensions" component={() => <Extensions />} />
         <Route path="/packs" component={() => <Packs />} />
         <Route path="/ignored" component={() => <Ignored />} />
+        <Route path="/diff" component={() => <Diff />} />
         <Route path="/settings" component={() => <Settings />} />
       </Router>
       <Toaster />

@@ -1,7 +1,12 @@
 import * as fs from 'fs/promises'
 import * as path from 'path'
 import * as os from 'os'
-import type { InstalledExtension } from '@shared/extension'
+import type {
+  InstalledExtension,
+  DiffEntry,
+  VersionDiffEntry,
+  ExtensionDiff
+} from '@shared/extension'
 import { loadSettings } from './settings'
 
 // Helper function to convert icon file to base64 data URL
@@ -237,4 +242,195 @@ export async function getPrimaryInstalledExtensions(): Promise<InstalledExtensio
   const settings = await loadSettings()
   const scheme = settings.useInsiders ? 'vscode-insiders' : 'vscode'
   return getExtensionsForScheme(scheme)
+}
+
+function toDiffEntry(ext: InstalledExtension): DiffEntry {
+  return {
+    id: ext.id,
+    name: ext.name,
+    version: ext.version,
+    preRelease: ext.preRelease,
+    icon: ext.icon,
+    publisherDisplayName: ext.publisherDisplayName
+  }
+}
+
+/**
+ * Compare installed extensions between VS Code Stable and Insiders
+ */
+export async function getExtensionsDiff(): Promise<ExtensionDiff> {
+  const [stable, insiders] = await Promise.all([
+    getExtensionsForScheme('vscode'),
+    getExtensionsForScheme('vscode-insiders')
+  ])
+
+  const stableMap = new Map(stable.map((e) => [e.id, e]))
+  const insidersMap = new Map(insiders.map((e) => [e.id, e]))
+
+  const onlyInInsiders: DiffEntry[] = []
+  const onlyInStable: DiffEntry[] = []
+  const versionDiffs: VersionDiffEntry[] = []
+  const common: DiffEntry[] = []
+
+  for (const ext of insiders) {
+    const stableExt = stableMap.get(ext.id)
+    if (!stableExt) {
+      onlyInInsiders.push(toDiffEntry(ext))
+    } else if (stableExt.version !== ext.version) {
+      versionDiffs.push({
+        id: ext.id,
+        name: ext.name,
+        icon: ext.icon,
+        publisherDisplayName: ext.publisherDisplayName,
+        stableVersion: stableExt.version,
+        insidersVersion: ext.version,
+        preRelease: ext.preRelease
+      })
+    } else {
+      common.push(toDiffEntry(ext))
+    }
+  }
+
+  for (const ext of stable) {
+    if (!insidersMap.has(ext.id)) {
+      onlyInStable.push(toDiffEntry(ext))
+    }
+  }
+
+  // Sort alphabetically by name
+  const byName = (a: DiffEntry, b: DiffEntry) => a.name.localeCompare(b.name)
+  const byNameVD = (a: VersionDiffEntry, b: VersionDiffEntry) => a.name.localeCompare(b.name)
+  onlyInInsiders.sort(byName)
+  onlyInStable.sort(byName)
+  versionDiffs.sort(byNameVD)
+  common.sort(byName)
+
+  return { onlyInInsiders, onlyInStable, versionDiffs, common }
+}
+
+// ─── Uninstall & Sync ────────────────────────────────────────────────────────
+
+function getExtensionsDir(scheme: string): string {
+  return path.join(os.homedir(), `.${scheme}`, 'extensions')
+}
+
+async function readExtensionsJson(scheme: string): Promise<ExtensionMetaRoot[]> {
+  const jsonPath = path.join(getExtensionsDir(scheme), 'extensions.json')
+  try {
+    const data = await fs.readFile(jsonPath, 'utf-8')
+    return JSON.parse(data) || []
+  } catch {
+    return []
+  }
+}
+
+async function writeExtensionsJson(scheme: string, extensions: ExtensionMetaRoot[]): Promise<void> {
+  const dir = getExtensionsDir(scheme)
+  await fs.mkdir(dir, { recursive: true })
+  const jsonPath = path.join(dir, 'extensions.json')
+  await fs.writeFile(jsonPath, JSON.stringify(extensions, null, 2))
+}
+
+function resolveFolderPath(scheme: string, entry: ExtensionMetaRoot): string | undefined {
+  if (typeof entry.location === 'string') {
+    return path.join(getExtensionsDir(scheme), entry.location)
+  }
+  return entry.location?.fsPath ?? entry.location?.path
+}
+
+/**
+ * Uninstall extensions from a specific VS Code variant by deleting their folders
+ * and removing entries from extensions.json.
+ */
+export async function uninstallExtensionsFromVariant(
+  scheme: string,
+  extensionIds: string[]
+): Promise<void> {
+  const extensions = await readExtensionsJson(scheme)
+  const idSet = new Set(extensionIds)
+
+  for (const ext of extensions) {
+    if (!idSet.has(ext.identifier.id)) continue
+    const folderPath = resolveFolderPath(scheme, ext)
+    if (folderPath) {
+      try {
+        await fs.rm(folderPath, { recursive: true, force: true })
+        console.log(`Deleted extension folder: ${folderPath}`)
+      } catch (error) {
+        console.warn(`Could not delete extension folder: ${folderPath}`, error)
+      }
+    }
+  }
+
+  const remaining = extensions.filter((e) => !idSet.has(e.identifier.id))
+  await writeExtensionsJson(scheme, remaining)
+}
+
+/**
+ * Copy extensions from one VS Code variant to another.
+ * Copies the extension folder and updates the target's extensions.json.
+ */
+export async function syncExtensionsBetweenVariants(
+  sourceScheme: string,
+  targetScheme: string,
+  extensionIds: string[]
+): Promise<void> {
+  const sourceExtensions = await readExtensionsJson(sourceScheme)
+  const targetExtensions = await readExtensionsJson(targetScheme)
+  const targetDir = getExtensionsDir(targetScheme)
+  const idSet = new Set(extensionIds)
+
+  await fs.mkdir(targetDir, { recursive: true })
+
+  for (const ext of sourceExtensions) {
+    if (!idSet.has(ext.identifier.id)) continue
+
+    const sourceFolderPath = resolveFolderPath(sourceScheme, ext)
+    if (!sourceFolderPath) continue
+
+    const folderName = path.basename(sourceFolderPath)
+    const targetFolderPath = path.join(targetDir, folderName)
+
+    // Remove existing target folder if present (different version)
+    const existingIdx = targetExtensions.findIndex((e) => e.identifier.id === ext.identifier.id)
+    if (existingIdx > -1) {
+      const oldPath = resolveFolderPath(targetScheme, targetExtensions[existingIdx])
+      if (oldPath && oldPath !== targetFolderPath) {
+        try {
+          await fs.rm(oldPath, { recursive: true, force: true })
+        } catch {
+          // ignore
+        }
+      }
+      targetExtensions.splice(existingIdx, 1)
+    }
+
+    // Copy folder
+    try {
+      await fs.cp(sourceFolderPath, targetFolderPath, { recursive: true, force: true })
+      console.log(`Synced extension: ${ext.identifier.id} → ${targetScheme}`)
+    } catch (error) {
+      console.warn(`Failed to copy extension folder: ${sourceFolderPath}`, error)
+      continue
+    }
+
+    // Add entry to target extensions.json
+    targetExtensions.push({
+      ...ext,
+      location: {
+        $mid: 1,
+        fsPath: targetFolderPath,
+        path: targetFolderPath,
+        scheme: 'file'
+      },
+      metadata: {
+        ...ext.metadata,
+        id: ext.metadata?.id ?? ext.identifier.id,
+        isPreReleaseVersion: ext.metadata?.isPreReleaseVersion ?? false,
+        installedTimestamp: Date.now()
+      }
+    })
+  }
+
+  await writeExtensionsJson(targetScheme, targetExtensions)
 }

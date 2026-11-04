@@ -3,7 +3,13 @@ import { join } from 'path'
 import { pathToFileURL } from 'url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import { getPrimaryInstalledExtensions, getInstalledExtensions } from './vscodeExtensions'
+import {
+  getPrimaryInstalledExtensions,
+  getInstalledExtensions,
+  getExtensionsDiff,
+  uninstallExtensionsFromVariant,
+  syncExtensionsBetweenVariants
+} from './vscodeExtensions'
 import {
   getExtensionPacks,
   createExtensionPack,
@@ -37,7 +43,10 @@ import type {
   GetPrimaryExtensions,
   GetInstalledExtensions,
   GetIgnoredExtensions,
-  ToggleIgnoredExtension
+  ToggleIgnoredExtension,
+  GetExtensionDiff,
+  UninstallExtensions,
+  SyncExtensions
 } from '@shared/extension'
 import type { GetSettings, UpdateSettings, ThemeMode } from '@shared/settings'
 import { keybindingById, MenuEvent, type KeybindingAction } from '@shared/keybindings'
@@ -193,6 +202,7 @@ function buildMenu(mainWindow: BrowserWindow): void {
         keybindingMenuItem('navigate-extensions'),
         keybindingMenuItem('navigate-packs'),
         keybindingMenuItem('navigate-ignored'),
+        keybindingMenuItem('navigate-diff'),
         keybindingMenuItem('navigate-settings')
       ]
     },
@@ -453,6 +463,45 @@ app.whenReady().then(async () => {
           success: false,
           msg: error instanceof Error ? error.message : 'Unknown error'
         }
+      }
+    }
+  )
+
+  // Handle extension diff between stable and insiders
+  defineIPC.handle<GetExtensionDiff>(ipcMain, IPCChannel.GET_EXTENSION_DIFF, async () => {
+    try {
+      const diff = await getExtensionsDiff()
+      return { success: true, data: diff }
+    } catch (error) {
+      console.error('Failed to get extension diff:', error)
+      return { success: false, msg: error instanceof Error ? error.message : 'Unknown error' }
+    }
+  })
+
+  defineIPC.handle<UninstallExtensions>(
+    ipcMain,
+    IPCChannel.UNINSTALL_EXTENSIONS,
+    async (_, variant: string, extensionIds: string[]) => {
+      try {
+        await uninstallExtensionsFromVariant(variant, extensionIds)
+        return { success: true, data: true }
+      } catch (error) {
+        console.error('Failed to uninstall extensions:', error)
+        return { success: false, msg: error instanceof Error ? error.message : 'Unknown error' }
+      }
+    }
+  )
+
+  defineIPC.handle<SyncExtensions>(
+    ipcMain,
+    IPCChannel.SYNC_EXTENSIONS,
+    async (_, sourceVariant: string, targetVariant: string, extensionIds: string[]) => {
+      try {
+        await syncExtensionsBetweenVariants(sourceVariant, targetVariant, extensionIds)
+        return { success: true, data: true }
+      } catch (error) {
+        console.error('Failed to sync extensions:', error)
+        return { success: false, msg: error instanceof Error ? error.message : 'Unknown error' }
       }
     }
   )

@@ -31,10 +31,17 @@ export const keybindings: Keybinding[] = [
     action: { type: 'navigate', path: '/ignored' }
   },
   {
+    id: 'navigate-diff',
+    label: 'Diff',
+    description: 'Go to the Diff page',
+    accelerator: 'CmdOrCtrl+4',
+    action: { type: 'navigate', path: '/diff' }
+  },
+  {
     id: 'navigate-settings',
     label: 'Settings',
     description: 'Go to the Settings page',
-    accelerator: 'CmdOrCtrl+4',
+    accelerator: 'CmdOrCtrl+5',
     action: { type: 'navigate', path: '/settings' }
   },
   {

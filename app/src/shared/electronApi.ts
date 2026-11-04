@@ -3,7 +3,10 @@ import type {
   GetInstalledExtensions,
   GetIgnoredExtensions,
   ToggleIgnoredExtension,
-  ClearIgnoredExtensions
+  ClearIgnoredExtensions,
+  GetExtensionDiff,
+  UninstallExtensions,
+  SyncExtensions
 } from './extension'
 import type {
   CreateExtensionPack,
@@ -37,6 +40,9 @@ export interface ExtensionAPI {
   getIgnoredExtensions: GetIgnoredExtensions
   toggleIgnoredExtension: ToggleIgnoredExtension
   clearIgnoredExtensions: ClearIgnoredExtensions
+  getExtensionDiff: GetExtensionDiff
+  uninstallExtensions: UninstallExtensions
+  syncExtensions: SyncExtensions
   getSettings: GetSettings
   updateSettings: UpdateSettings
 }

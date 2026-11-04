@@ -24,7 +24,11 @@ export enum IPCChannel {
   CLEAR_IGNORED_EXTENSIONS = 'clear-ignored-extensions',
 
   GET_SETTINGS = 'get-settings',
-  UPDATE_SETTINGS = 'update-settings'
+  UPDATE_SETTINGS = 'update-settings',
+
+  GET_EXTENSION_DIFF = 'get-extension-diff',
+  UNINSTALL_EXTENSIONS = 'uninstall-extensions',
+  SYNC_EXTENSIONS = 'sync-extensions'
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

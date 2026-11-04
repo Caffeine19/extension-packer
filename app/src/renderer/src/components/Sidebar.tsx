@@ -75,6 +75,11 @@ const Sidebar: Component<SidebarProps> = (props) => {
       icon: 'codicon codicon-circle-slash',
       count: props.ignoredExtensionsCount
     },
+    {
+      path: '/diff',
+      label: 'Diff',
+      icon: 'codicon codicon-diff-multiple'
+    },
     { path: '/settings', label: 'Settings', icon: 'codicon codicon-settings-gear' }
   ])
 

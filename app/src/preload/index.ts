@@ -34,6 +34,11 @@ const api: ExtensionAPI = {
   toggleIgnoredExtension: (extensionId) =>
     ipcRenderer.invoke(IPCChannel.TOGGLE_IGNORED_EXTENSION, extensionId),
   clearIgnoredExtensions: () => ipcRenderer.invoke(IPCChannel.CLEAR_IGNORED_EXTENSIONS),
+  getExtensionDiff: () => ipcRenderer.invoke(IPCChannel.GET_EXTENSION_DIFF),
+  uninstallExtensions: (variant, extensionIds) =>
+    ipcRenderer.invoke(IPCChannel.UNINSTALL_EXTENSIONS, variant, extensionIds),
+  syncExtensions: (sourceVariant, targetVariant, extensionIds) =>
+    ipcRenderer.invoke(IPCChannel.SYNC_EXTENSIONS, sourceVariant, targetVariant, extensionIds),
   getSettings: () => ipcRenderer.invoke(IPCChannel.GET_SETTINGS),
   updateSettings: (settings) => ipcRenderer.invoke(IPCChannel.UPDATE_SETTINGS, settings)
 } // Use `contextBridge` APIs to expose Electron APIs to
